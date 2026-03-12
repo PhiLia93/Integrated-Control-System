@@ -1,0 +1,14 @@
+html.dark {
+  /* 自定义深色背景颜色 */
+  --el-bg-color--page: #fa76d0;
+
+  /* 上面那行代码改不了背景颜色不知道为什么明明是按官网来的 */
+  /* F12查看元素发现元素为html.dark，干脆在这当css改 */
+  background-color: #1a1a1a;
+}
+
+/* 发现网页边边有8px间隙 */
+/* 发现元素为body，参数margin默认为8px，这里改成0 */
+body{
+  margin: 0;
+}
