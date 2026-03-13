@@ -23,20 +23,55 @@
     </div>
 </template>
 
-<script setup lang="ts">
+<script setup>
+    //服务器地址
+    const BACKEND_URL = 'http://localhost:3000'
 
     import {ref} from 'vue'
     const username = ref('')
     const password = ref('')
-    const error_hint = ref('')
+    const error_hint = ref('') //登录错误提示
+    const response = ref('')   //服务器应答
+
+    //登录按钮，async异步
+    const login = async() => {
+        if(!username.value.trim() || !password.value.trim()){
+            error_hint.value = '请输入账号和密码'
+            return
+        }
+
+        try{
+            const res = await fetch(`${BACKEND_URL}/user`, {
+                //post方式，json格式，await等待异步完成
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    username: username.value,
+                    password: password.value
+                })
+            })
+            //检查响应状态
+            if(!res.ok){
+                throw new Error(`HTTP错误: ${res.status}`)
+                //这里注意，throw会直接跳出try，后面的代码都不会执行
+            }
+            //数据解析
+            const data = await res.json()
+                response.value = data.echo
+        } 
+
+        //捕获try抛出的error
+        catch(error){
+            console.error('请求失败:', error)
+            error_hint.value = `${error.message}`
+        }
+
+        finally{}
+    }
 
     //忘记密码按钮
     const forget = () => {
-        console.log('很抱歉，忘了现在也没办法...')
-    }
-    //登录按钮
-    const login = () => {
-        error_hint.value = '账号或密码错误'
+        console.log('很抱歉，忘了的话现在也没办法...')
     }
 
 </script>
